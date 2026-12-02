@@ -41,10 +41,11 @@ def main() -> None:
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(pitch + "\n", encoding="utf-8")
-    # Make the output readable by every user: the grader collects
+    # Make the output file readable by every user: the grader collects
     # /output as a different user than the one running this program.
+    # Never chmod /output itself: it is the grader's mount point
+    # (owned by root), and chmod on it fails with EPERM (exit 1).
     os.chmod(OUTPUT_PATH, 0o644)
-    os.chmod(OUTPUT_PATH.parent, 0o755)
     # Round-trip check: what landed on disk must be exactly the pitch,
     # one line, 1-140 characters, valid UTF-8.
     on_disk = OUTPUT_PATH.read_text(encoding="utf-8").rstrip("\n")
