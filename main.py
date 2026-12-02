@@ -36,6 +36,8 @@ def main() -> None:
         raise SystemExit("pitch must be a single line")
     if not 1 <= len(pitch) <= 140:
         raise SystemExit(f"pitch is {len(pitch)} characters, must be 1-140")
+    if "Dungeon HR" not in pitch:
+        raise SystemExit("pitch must name the game (Dungeon HR)")
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(pitch + "\n", encoding="utf-8")
